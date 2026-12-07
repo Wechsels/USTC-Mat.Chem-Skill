@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "standard_version": "0.1.0",
+  "template": {
+    "path": "assets/presentations/ustc-template.pptx",
+    "sha256": "1F14D9F9E47D38E56A392E1AFBBB77122366ACEC074EE841F78FEBE012CFE1E6",
+    "slide_count": 4
+  },
+  "canvas": {
+    "width_emu": 12192000,
+    "height_emu": 6858000,
+    "width_inches": 13.333,
+    "height_inches": 7.5,
+    "width_edit_units": 1280,
+    "height_edit_units": 720
+  },
+  "approved_layouts": [
+    "标题幻灯片",
+    "目录",
+    "节标题",
+    "标题和内容",
+    "两栏内容",
+    "比较",
+    "仅标题",
+    "空白",
+    "内容与标题",
+    "图片与标题",
+    "标题和竖排文字",
+    "竖排标题与文本"
+  ],
+  "layout_family": {
+    "named_layouts": 12,
+    "slide_masters": 1,
+    "powerpoint_entries": 13
+  },
+  "layout_roles": {
+    "标题幻灯片": "cover",
+    "目录": "agenda",
+    "节标题": "section transition",
+    "标题和内容": "substantive content",
+    "两栏内容": "parallel comparison",
+    "比较": "side-by-side comparison",
+    "仅标题": "full-width custom exhibit",
+    "空白": "fully custom composition",
+    "内容与标题": "visual-led content",
+    "图片与标题": "picture-led content",
+    "标题和竖排文字": "vertical text",
+    "竖排标题与文本": "vertical title"
+  },
+  "colors": {
+    "primary": "#004DAA",
+    "background": "#FFFFFF",
+    "on_primary": "#FFFFFF",
+    "neutral_white": "#FEFDFF",
+    "neutral_dark": "#3D3D3D",
+    "neutral_light": "#EBEBEB",
+    "forbidden_element_colors": [
+      "#660874",
+      "#43064C"
+    ]
+  },
+  "fonts": {
+    "latin": "Times New Roman",
+    "east_asia": "微软雅黑"
+  },
+  "typography_pt": {
+    "cover_title": 36,
+    "cover_subtitle": 20,
+    "content_title": 28,
+    "content_body": 18,
+    "agenda_title": 36,
+    "agenda_item": 32,
+    "section_title": 36,
+    "section_body": 18
+  },
+  "content_rules": {
+    "minimum_body_font_pt": 18,
+    "one_main_claim_per_content_slide": true,
+    "split_instead_of_shrink": true,
+    "preserve_editable_tables_and_charts": true,
+    "require_visible_source_for_external_data": true
+  },
+  "validation": {
+    "geometry_tolerance_emu": 10000,
+    "allowed_explicit_fonts": [
+      "Times New Roman",
+      "Wingdings 2",
+      "Microsoft YaHei",
+      "微软雅黑",
+      "+mj-lt",
+      "+mn-lt",
+      "+mj-ea",
+      "+mn-ea",
+      "+mj-cs",
+      "+mn-cs"
+    ]
+  }
+}

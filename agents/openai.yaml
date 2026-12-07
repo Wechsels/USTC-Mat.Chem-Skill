@@ -1,0 +1,5 @@
+interface:
+  display_name: "USTC 材料合成化学演示规范"
+  short_description: "Generate and validate USTC materials chemistry decks"
+  brand_color: "#004DAA"
+  default_prompt: "Use $ustc-matchem-style to build a USTC Materials Synthesis Chemistry presentation from the approved PPTX master."
