@@ -101,6 +101,18 @@ def remove_date_placeholders(root: ET.Element) -> int:
 def normalize_shapes(xml_bytes: bytes) -> tuple[bytes, int]:
     root = ET.fromstring(xml_bytes)
     removed = remove_date_placeholders(root)
+    # Preserve the master's fixed footer and page number.
+    for shape in root.findall(".//p:sp", NS):
+        ph = shape.find("./p:nvSpPr/p:nvPr/p:ph", NS)
+        if ph is None or ph.get("type") in ("sldNum", "ftr", "hdr"):
+            continue
+        for node in shape.findall(".//a:defRPr", NS):
+            if "sz" in node.attrib:
+                floor = 3200 if ph.get("type") in ("title", "ctrTitle") else 2400
+                node.set("sz", str(max(floor, int(node.get("sz")))))
+    for role, size in (("titleStyle", 3200), ("bodyStyle", 2800), ("otherStyle", 2800)):
+        for node in root.findall(f".//p:{role}//a:defRPr", NS):
+            node.set("sz", str(size))
     for node in root.iter():
         if node.get("typeface") == "Gill Sans MT":
             node.set("typeface", "Times New Roman")

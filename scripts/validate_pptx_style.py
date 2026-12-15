@@ -415,6 +415,34 @@ def check_static_dates(
                 )
 
 
+def check_classroom(root, part, rules, issues):
+    if len(root.findall(".//p:pic", NS)) > rules["preferred_images_per_slide"]:
+        issues.append(Issue("warning", "pictures", f"{part}: verify direct comparison or split figures"))
+    for shape in root.findall(".//p:sp", NS) + root.findall(".//p:graphicFrame", NS):
+        ph = shape.find(".//p:ph", NS)
+        role = ph.get("type") if ph is not None else None
+        if role in ("sldNum", "ftr", "hdr"):
+            continue
+        name = shape.find(".//p:cNvPr", NS)
+        label = name.get("name", "") if name is not None else ""
+        kind = "title" if role in ("title", "ctrTitle") or label.startswith("标题_") else "body"
+        if kind == "body" and label.startswith(("图注_", "来源_", "图例_", "坐标_")):
+            kind = "auxiliary"
+        minimum = rules[f"minimum_{kind}_font_pt"]
+        for paragraph in shape.findall(".//a:p", NS):
+            default = paragraph.find("a:pPr/a:defRPr", NS)
+            for run in paragraph.findall("a:r", NS):
+                if not (run.findtext("a:t", "", NS) or "").strip():
+                    continue
+                props = run.find("a:rPr", NS)
+                size = props.get("sz") if props is not None else None
+                if size is None and default is not None:
+                    size = default.get("sz")
+                if size and int(size) < minimum * 100:
+                    issues.append(Issue("error", "size", f"{part} {label}: {int(size)/100:g} pt < {minimum} pt"))
+                    break
+
+
 def validate_deck(
     deck_path: Path, standard: dict, verify_template: bool = False
 ) -> list[Issue]:
@@ -479,6 +507,8 @@ def validate_deck(
             check_brand_color(archive, layout_parts | master_parts, standard, issues)
             check_off_canvas_geometry(archive, set(slides), standard, issues)
             check_static_dates(archive, used_parts, issues)
+            for slide in slides:
+                check_classroom(xml_from_zip(archive, slide), slide, standard["content_rules"], issues)
     except zipfile.BadZipFile:
         issues.append(Issue("error", "file", "File is not a valid ZIP-based PPTX"))
     except ValueError as exc:

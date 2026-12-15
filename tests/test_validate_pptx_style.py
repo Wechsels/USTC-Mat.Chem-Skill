@@ -43,6 +43,17 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("PASS", result.stdout)
 
+    def test_small_body_and_multiple_pictures(self):
+        with tempfile.TemporaryDirectory() as folder:
+            deck = Path(folder) / "small.pptx"
+            extra = b'<p:sp><p:txBody><a:p><a:r><a:rPr sz="2300"/><a:t>MOF</a:t></a:r></a:p></p:txBody></p:sp><p:pic/><p:pic/>'
+            rewrite_zip_part(TEMPLATE, deck, "ppt/slides/slide1.xml",
+                             lambda data: data.replace(b"</p:spTree>", extra + b"</p:spTree>"))
+            result = run_validator(str(deck))
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("[size]", result.stdout)
+            self.assertIn("[pictures]", result.stdout)
+
     def test_wrong_canvas_fails(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             deck = Path(temporary) / "wrong-canvas.pptx"

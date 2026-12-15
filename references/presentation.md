@@ -44,22 +44,30 @@ replacement background or move the logo, bands, title frame, or page number.
 
 ## Typography
 
-The point values below correspond to the template's effective sizes:
+Apply these target sizes explicitly after filling placeholders.
 
 | Role | Size |
 | --- | ---: |
 | Cover title | 36 pt |
-| Cover subtitle | 20 pt |
-| Content title | 28 pt |
-| Content body | 18 pt |
+| Cover subtitle | 24 pt |
+| Content title | 32 pt |
+| Content body | 28 pt |
 | Agenda title | 36 pt |
 | Agenda item | 32 pt |
 | Section title | 36 pt |
-| Section body | 18 pt |
+| Section body | 24 pt |
 
 Keep text editable. Do not rasterize titles, body text, tables, or charts.
 Apply `Times New Roman` to Latin text and `微软雅黑` to Chinese text. Mixed
 Chinese-English runs may use the two fonts within the same paragraph.
+
+## 大教室汇报规范
+
+- 统一使用随包的中国科学技术大学蓝白母版，比例 16∶9，主色 #004DAA。中文微软雅黑，英文、数字和化学式的拉丁字母用 Times New Roman。中英混排分别设置东亚和西文字体。保留原有校名、校徽、蓝带和自动页码。
+- 封面与章节标题 36 pt，内容标题 32–36 pt，目录项 32 pt，正文优先 28–32 pt、最低 24 pt，副标题和表格至少 24 pt。图注、轴标、图例优先 20–22 pt，来源 18 pt。除母版页码和正常上下标，所有可见文字不得低于 18 pt。禁用溢出自动缩字，放不下就拆页。
+- 一页一个结论，默认一页一张主图。优先用「仅标题」或「图片与标题」，原比例居中放大，主图尽量占可用内容区的三分之二以上。文字页可以无图。只有同条件直接对照才允许两图并排，统一比例尺或标清差异。多面板论文图按讲解顺序拆页，避免将拼图当作一张图。保留坐标、单位、比例尺及必要图例，原图小字另做可编辑标注。
+- 每页用一句标题点明看图要回答的问题或结论，正文最多三条短句。图下写作者、年份、图号，备注给 DOI 和所选面板，重绘注明改绘。无原始依据不填数值。把推测和直接观测分开。
+- 在选择窗格把独立辅助文本框命名为「图注_描述」「来源_描述」「图例_描述」「坐标_描述」，自建标题用「标题_描述」。其余按正文检查。合稿时沿用同一母版，只保留一份封面和目录，统一编号。逐页缩至屏宽约三分之一检查，若图中关键信息难读则裁取对应面板、重标或拆页。
 
 ## Content and Exhibits
 
@@ -70,8 +78,7 @@ Chinese-English runs may use the two fonts within the same paragraph.
 - Keep charts and tables native and editable.
 - Use the primary blue as the main data color and neutral dark/light values for
   axes and structure.
-- Put external-data sources in a visible source line or, when the project
-  convention allows, in speaker notes.
+- Put external-data sources in a visible source line and add the DOI in speaker notes.
 - Use consistent chemical notation, SI units, significant figures, and
   reaction arrows.
 - Do not use images merely as decoration. Figures must show the material,
