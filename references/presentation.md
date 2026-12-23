@@ -1,123 +1,105 @@
-# Presentation Standard
+# 科大材料合成化学英文汇报排版指南
 
-## Visual System
+先看[全稿缩略图](previews/overview.png)，带着要讲的科学问题挑一两张接近的样张。打开[示范 PPTX](../assets/examples/mof-on-mof.pptx) 可以看对象位置、底表和讲者备注。下文的 01–09 是文件中的顺序，01 是封面。示范稿讨论 MIL-125 上的选择性生长，其他主题按自己的证据重组。
 
-The canonical PowerPoint master defines a USTC blue-and-white academic deck.
-The visual hierarchy comes from the master; content authors should not recreate
-it with new shapes or a new theme.
+## 从听众的问题开始
 
-| Property | Value |
+在动手前用一句话试讲本页，顺手记下**要指的位置、可比的数值、这张图回答不了的部分**。如果一句话里有两个独立结论，先考虑分开讲。如果必须同时看到两张图才能判断，尽量让它们留在同一页。
+
+| 听众需要的线索 | 样稿里的处理 | 换题时怎么做 |
+| --- | --- | --- |
+| 为什么看这张图 | [02](previews/02.png) 用合成、结构、性能三个问题预告后文 | 把章节名改写成实验能回答的问题。短讲可直接进入第一个问题 |
+| 先往哪里看 | [04](previews/04.png) 先看侧面形貌，再在元素图里定位 Ti 和 Co | 先给方向或对照，再说观察。口头指令可放在备注 |
+| 哪个数字最关键 | [07](previews/07.png) 把晶粒尺寸放在同一列，将投料比与局部组成分开写 | 主文只解释最影响判断的差异，准确值、单位和比较对象交给表格 |
+| 结论能走多远 | [09](previews/09.png) 对照三种生长位置，把待验证的控制实验写成问题 | 回答开场问题，指出一个真实缺口，标明哪些是建议实验 |
+
+英文标题宜直接点出对象和变化，例如 *Type C has larger crystals at the corners*。证据需要推理时可用问题，如 *Which ZIF forms the shell in type B?* 随后把回答放在主图附近或页底。段落改成可以一口气读完的短句。不要让标题、小标题、图注和结尾重复同一句话。
+
+## 按问题选版
+
+下面的列宽比例均指扣除间隙后的可用宽度。先按图形的自然比例试排，再看投影。图注跟紧对应的图，组内距离小于组间距离。优先对齐图中的绘图区、比例尺所在行、表头和小标题，裁掉扫描页边留下的假空白。
+
+### 讲工艺时让路径和条件对上
+
+参看 [03 · 三条合成路线](previews/03.png)。左边先让人沿箭头走完一条路线，右边再比较投料和产物。听众能从图中找到每一行表格对应的终点。
+
+- 细长的设备剖面图可占左侧约 40–45%，让入口、反应区和出口在同一视野。横向路线图可接近对半分。特别宽的流程可通栏置顶，下方对齐各步骤的条件。
+- 右上用一行可编辑的反应式或实验条件概括共同前提。中间把关键操作和结果写在一起。确有局部结构要讲时，在文字旁放局部图，共用原图的编号或部位名。
+- 右下用短表比较发生变化的变量。示范稿把每步 4 h 的共性移到上方，表中只留路线、金属加入顺序和产物。路线还有其他变量时，说明比较的局限。
+
+### 解释瓶颈时把缺口和补证放在一起
+
+参看 [06 · 怎样判定外壳成分](previews/06.png)。左侧两段分别说明形貌能看到什么、衍射为什么难以区分。右侧上方定位四个角，下方的线扫和元素分布补足成分信息。最后一句指出哪种空间分布支持哪种结构。
+
+- 两个环节各有局限时，可用左侧 55–60% 放两组短小标题和证据，右侧放流程图，沿用相同的步骤名，标出对应节点。显微图需要放大时让两栏接近等宽。
+- 指出具体症结，例如峰位重叠、对照缺失或条件不一致。只强调影响判断的词或数字。引入新方法时，写明它补了哪一项观测。
+- 下方可用一行浅蓝底收束结论或提出下一问。已有明确答案就不必再加总结框。证据尚缺时留在问题层面。
+
+### 讲原理时把判据贴近图
+
+参看 [05 · 从合成示意到元素分布](previews/05.png)。先看示意图中的预期位置，再读同一方向的元素分布。右栏用实验条件、可检验的观察和短表解释图。约 125、250 和 400 nm 记录的是各阶段颗粒总厚度，不能由此直接认定单层厚度。
+
+- 相图、热力学图或谱线图可先占左侧约 45–55%。右上放反应式或判据，并写明温度、压力、样品或参考态。只保留讲解时真正用到的式子。
+- 先指出读图坐标、峰位或交点，再说明它对本实验的意义。表格可列出相邻物种、阈值与后果，重点标出例外。不要把平衡预测直接说成实际反应速率。
+- 示意图、测量图和拟合曲线需能区分。若实验图已有完整标注，用邻近的文字解释读法，避免再叠一套图例。
+
+### 对照样品时固定观察方向
+
+参看 [04 · 形貌与元素定位](previews/04.png) 和 [07 · 面与角上的晶体](previews/07.png)。同一颗粒先定位再放大。不同颗粒比较时，尽可能对齐方向、尺度和显示范围。倍率不同时保留各自的比例尺，写清实际尺寸。图旁短标签可直接说明元素所在位置。密集面板中只保留形成判断所需的部分。
+
+### 讲性能时把测量值和测试条件并列
+
+参看 [08 · 五分钟去除率](previews/08.png)。图约占六成，放在左侧。右上列共同测试条件，右下解释最相关的一组差值，再指出未纳入的样品。柱图从零起，单位放在轴、列头或数据标签上。时间序列用曲线，少量精确值和不同单位可用短表。原文已给出误差或样本量时一并保留。
+
+例中小写 b 是二元中间体，大写 B 是三元产物。原文写 B 完全去除，示范图以 100% 表示。相对 92.1% 的 b，差为 **7.9 个百分点**。正文和备注均要能区分测量、换算和解释。没有 A、C 的同条件数据时，只比较已报告的样品。
+
+## 母版和可用空间
+
+在 [PPTX 母版](../assets/presentations/ustc-template.pptx) 副本上工作。文件含 4 页起始页、1 个母版、12 个命名版式。首选「仅标题」排自由组合的正文，使用原生标题占位符。其余版式按需要选取。
+
+| 版式 | 适用场景 |
 | --- | --- |
-| Canvas | 16:9, 13.333 x 7.5 in |
-| Editing coordinates | 1280 x 720 |
-| Primary | `#004DAA` |
-| Background | `#FFFFFF` |
-| Main text on blue | `#FFFFFF` |
-| Main text on white | `#004DAA` |
-| Latin font | `Times New Roman` |
-| Chinese font | `微软雅黑` |
+| 标题幻灯片、目录、节标题 | 封面、问题导览、确有必要的章节过渡。保留原蓝白构图 |
+| 标题和内容、两栏内容、比较、仅标题、标题和竖排文字 | 共用白底、蓝标题、校名校徽、细线和底部蓝边。并列关系可直接用两栏或比较 |
+| 空白、内容与标题、图片与标题、竖排标题与文本 | 独立构图，按现有侧栏或底栏安排内容。先看渲染效果再填充 |
 
-The theme accents resolve to `#004DAA`.
+正文按 1280 × 720 编辑坐标起排。坐标乘 0.75 得 PowerPoint 磅值，乘 9525 得 EMU。以下是**起排参考**，其他版式沿用各自的空间关系。精确值见 [presentation.json](../standards/presentation.json)。
 
-## Layout Family
+| 对象 | 左、上、宽、高 | 排法 |
+| --- | --- | --- |
+| 标题 | 38, 3, 938, 72 | 白底一行蓝字。太长先改写，右上校名从 x = 1000 开始 |
+| 分隔线 | 38, 77, 1204, 2 | 母版自带。正文从线下开始，不另画顶栏 |
+| 内容 | 38, 96, 1204, 528 | 双栏间可先留 28，等宽时两栏各 588。小标题顶对齐，短表数字右对齐 |
+| 来源 | 38, 640, 1110, 34 | 左对齐，写作者、期刊、年份和图号或数据位置。长 DOI 放备注 |
+| 页码 | 1174, 640, 64, 34 | 独立文本框，右对齐，保持底边和来源一致 |
 
-The master and all 12 named layouts belong to the approved USTC family. In
-PowerPoint the master and layouts therefore present 13 layout-family entries:
+## 字号与颜色
 
-| Layout | Best use |
-| --- | --- |
-| 标题幻灯片 | Cover |
-| 目录 | Agenda |
-| 节标题 | Section transition |
-| 标题和内容 | Standard substantive content |
-| 两栏内容 | Two equal peer topics |
-| 比较 | Side-by-side comparison |
-| 仅标题 | Full-width exhibit |
-| 空白 | Deliberately custom composition |
-| 内容与标题 | Visual-led content |
-| 图片与标题 | Picture-led content |
-| 标题和竖排文字 | Vertical body text |
-| 竖排标题与文本 | Vertical title |
+正文版式的英文默认 Calibri。按字宽和放映设备可选 Arial、Aptos、Source Sans 3 或 Times New Roman。选好后统一同一类对象的字体。主题保留 Times New Roman 和微软雅黑，正文可明确设置西文字体，无须更换整个主题。中文用微软雅黑，公式可用 Cambria Math。检查上下标、电荷、负号和希腊字母。避免把化学式从连字符中间折断。
 
-Use the layout's own placeholder geometry and inherited branding. Do not draw a
-replacement background or move the logo, bands, title frame, or page number.
+| 对象 | 起排建议 / pt | 校验下限 / pt | 选择窗格名称示例 |
+| --- | --- | --- | --- |
+| 标题 | 封面和章节 36，正文 32–36 | 28 | 标题占位符、`Title_result`、`标题_结果` |
+| 正文和小标题 | 正文 20–22，小标题 22–24 | 18 | 普通文本默认归此类 |
+| 原生表格 | 16–18 | 15 | 自动识别 |
+| 图注、图例和轴标 | 15–17 | 14 | `Caption_SEM`、`Legend_Zn`、`Axis_time` 或 `图注_`、`图例_`、`坐标_` 开头 |
+| 来源 | 13–14 | 12 | `Source_paper`、`Reference_1`、`来源_图3` |
+| 页码 | 14 | 12 | `Page_number`、`页码_正文` |
 
-## Typography
+名称只写在对象的选择窗格中。下限用于发现问题，投影可读性决定实际字号。关键结果尽量以正文字号呈现。超长内容优先删掉重复字句、换列宽、移入备注或拆页，关闭溢出自动缩字。
 
-Apply these target sizes explicitly after filling placeholders.
+科大蓝 `#004DAA` 用于标题和读图线索。正文深色 `#202C3A`，次级文字 `#45596C`。条件或结论可用浅蓝 `#EAF3FC` 托住，留足内边距。深红 `#A3352C` 只点出最重要的差异或例外，同时用字重、名称或位置区分。原图的元素配色、色标和图例按原文保留。
 
-| Role | Size |
-| --- | ---: |
-| Cover title | 36 pt |
-| Cover subtitle | 24 pt |
-| Content title | 32 pt |
-| Content body | 28 pt |
-| Agenda title | 36 pt |
-| Agenda item | 32 pt |
-| Section title | 36 pt |
-| Section body | 24 pt |
+## 图、数据和出处
 
-Keep text editable. Do not rasterize titles, body text, tables, or charts.
-Apply `Times New Roman` to Latin text and `微软雅黑` to Chinese text. Mixed
-Chinese-English runs may use the two fonts within the same paragraph.
+1. 做工作记录，逐项记下样品、条件、图号与面板、页码、原值、单位和来源。文献主张与本组解释分开写。缺少原文时标明待核实，避免为填满版面补数。
+2. 从原图或论文高分辨率页面提取有用面板。按原比例裁去外部空白，保留面板字母、刻度、比例尺、误差棒、显著性和图例。白色图底自然接到白色页面，显微图保留真实背景。不要抹掉弱峰、改变色阶或用生成图代替测量。
+3. 小字看不清时，优先放大对应局部，保留完整上下文或关联编号。必要时在旁边另排可编辑注释。用原生表格和带底表的图表，简化竖线，给表头和末行留足空间。原图只支持估读时注明近似值与方法。
+4. 外部图和数据在当页给简明出处，备注给论文、DOI 或稳定来源、具体页码和处理说明。自测数据写样品及批次。公开分发前核实素材许可和署名。示范稿的文献与许可见 [README](../README.md#示范稿来源)。
 
-## 大教室汇报规范
+## 合稿与检查
 
-- 统一使用随包的中国科学技术大学蓝白母版，比例 16∶9，主色 #004DAA。中文微软雅黑，英文、数字和化学式的拉丁字母用 Times New Roman。中英混排分别设置东亚和西文字体。保留原有校名、校徽、蓝带和自动页码。
-- 封面与章节标题 36 pt，内容标题 32–36 pt，目录项 32 pt，正文优先 28–32 pt、最低 24 pt，副标题和表格至少 24 pt。图注、轴标、图例优先 20–22 pt，来源 18 pt。除母版页码和正常上下标，所有可见文字不得低于 18 pt。禁用溢出自动缩字，放不下就拆页。
-- 一页一个结论，默认一页一张主图。优先用「仅标题」或「图片与标题」，原比例居中放大，主图尽量占可用内容区的三分之二以上。文字页可以无图。只有同条件直接对照才允许两图并排，统一比例尺或标清差异。多面板论文图按讲解顺序拆页，避免将拼图当作一张图。保留坐标、单位、比例尺及必要图例，原图小字另做可编辑标注。
-- 每页用一句标题点明看图要回答的问题或结论，正文最多三条短句。图下写作者、年份、图号，备注给 DOI 和所选面板，重绘注明改绘。无原始依据不填数值。把推测和直接观测分开。
-- 在选择窗格把独立辅助文本框命名为「图注_描述」「来源_描述」「图例_描述」「坐标_描述」，自建标题用「标题_描述」。其余按正文检查。合稿时沿用同一母版，只保留一份封面和目录，统一编号。逐页缩至屏宽约三分之一检查，若图中关键信息难读则裁取对应面板、重标或拆页。
-
-## Content and Exhibits
-
-- Write titles as the subject of the slide or as a finding supported by the
-  slide. Do not use slogans.
-- Use one main claim per content slide.
-- Write labels, units, legends, and source lines at a readable size.
-- Keep charts and tables native and editable.
-- Use the primary blue as the main data color and neutral dark/light values for
-  axes and structure.
-- Put external-data sources in a visible source line and add the DOI in speaker notes.
-- Use consistent chemical notation, SI units, significant figures, and
-  reaction arrows.
-- Do not use images merely as decoration. Figures must show the material,
-  structure, process, measurement, or evidence under discussion.
-
-## Construction Rules
-
-1. Start from a fresh copy of `ustc-template.pptx`.
-2. Reuse the master and approved layouts.
-3. Fill placeholders instead of drawing over inherited branding.
-4. Preserve logo and band positions.
-5. Preserve the slide-number field; do not create a manual page number.
-6. Enter a date as ordinary text only if the deck needs one.
-7. Add slides rather than shrinking below the specified body size.
-8. Remove unused content placeholders from a finished slide.
-9. Do not create native date placeholders or new recurring footer or header
-   elements.
-
-## Required QA
-
-Run:
-
-```powershell
-python scripts/validate_pptx_style.py path\to\deck.pptx
-```
-
-Then render every slide and verify:
-
-- No text is clipped or overlaps another element.
-- Titles, body text, captions, and source lines remain readable.
-- The USTC lockup and blue bands are present at their inherited positions.
-- Page numbers are correct and appear only where intended.
-- Charts, tables, equations, and labels remain editable.
-- No purple fill or text color appears.
-- No stale date or placeholder prompt remains.
-- The final source file and PDF preview represent the same slide count.
-
-## Change Control
-
-A change to the template, layout family, colors, or type hierarchy is a
-standard revision. Update the template asset, SHA256, `presentation.json`, this
-reference, golden output, and validator expectations together.
+- 合并到同一母版，只留一份封面，目录和章节按需要保留。删除占位页、重复封面和原分稿的旧编号。核对样品命名、大小写、颜色、单位和对照顺序。
+- **最后排页码。** 模板及版式不生成页码。由制作 Agent 在定稿顺序下逐页放普通数字文本框。封面无号，随后从 1 连排，目录和章节页计入。默认右下角蓝字，遇到特殊版式的校徽或蓝底，移至附近空位并保证对比度。禁用自动页码字段、日期占位符。增删页、重排和跨组拼接后重读全稿数字。
+- 保存后执行 [README 中的检查命令](../README.md#检查文件)。用实际 PPTX 渲染全稿，缩略图检查主次、跨页节奏和不必要的重复。放映尺寸检查字形替换、断行、图中最小有效刻度、表格末行和出处是否压到页码。现场条件允许时从教室后排试读。
+- 依据备注试讲，指着图说出一个观察、一个对照和必要的限定。听众若需要在多个图例间来回找同一事物，就把名称或读图提示移近。最后用副本测试修改表格和图表数据，确认重新打开后仍可编辑。

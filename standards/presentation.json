@@ -1,9 +1,9 @@
 {
-  "schema_version": "1.0",
-  "standard_version": "0.2.0",
+  "schema_version": "1.1",
+  "standard_version": "0.3.0",
   "template": {
     "path": "assets/presentations/ustc-template.pptx",
-    "sha256": "8166C6E77C9FD72A014808FD20139659750119B98D48EF1A2EB3C33E97AF74C6",
+    "sha256": "903D7B211872E274EB6DC2E7D64A8300DF182215FEC71BBAF906493E37C8644D",
     "slide_count": 4
   },
   "canvas": {
@@ -47,10 +47,26 @@
     "标题和竖排文字": "vertical text",
     "竖排标题与文本": "vertical title"
   },
+  "body_layout": {
+    "layouts": ["标题和内容", "两栏内容", "比较", "仅标题", "标题和竖排文字"],
+    "coordinates": "left, top, width, height in 1280 x 720 editing units",
+    "title": [38, 3, 938, 72],
+    "wordmark": [1000, 18, 242, 40.59],
+    "title_rule": [38, 77, 1204, 2],
+    "content": [38, 96, 1204, 528],
+    "suggested_gutter": 28,
+    "suggested_source": [38, 640, 1110, 34],
+    "suggested_page_number": [1174, 640, 64, 34],
+    "page_number": "ordinary editable text after final assembly, no automatic field"
+  },
   "colors": {
     "primary": "#004DAA",
     "background": "#FFFFFF",
     "on_primary": "#FFFFFF",
+    "body": "#202C3A",
+    "caption": "#45596C",
+    "emphasis_background": "#EAF3FC",
+    "emphasis_text": "#A3352C",
     "neutral_white": "#FEFDFF",
     "neutral_dark": "#3D3D3D",
     "neutral_light": "#EBEBEB",
@@ -61,34 +77,50 @@
   },
   "fonts": {
     "latin": "Times New Roman",
-    "east_asia": "微软雅黑"
+    "east_asia": "微软雅黑",
+    "body_latin": "Calibri",
+    "latin_alternatives": ["Arial", "Aptos", "Aptos Display", "Source Sans 3", "Times New Roman"]
   },
   "typography_pt": {
     "cover_title": 36,
     "cover_subtitle": 24,
     "content_title": 32,
-    "content_body": 28,
+    "content_body": 20,
+    "content_heading": 22,
     "agenda_title": 36,
     "agenda_item": 32,
     "section_title": 36,
     "section_body": 24,
-    "caption": 20,
-    "source": 18
+    "table": 16.5,
+    "caption": 15,
+    "source": 13,
+    "page_number": 14
   },
   "content_rules": {
-    "minimum_body_font_pt": 24,
+    "default_slide_language": "en",
+    "minimum_body_font_pt": 18,
     "one_main_claim_per_content_slide": true,
     "split_instead_of_shrink": true,
     "preserve_editable_tables_and_charts": true,
     "require_visible_source_for_external_data": true,
-    "minimum_title_font_pt": 32,
-    "minimum_auxiliary_font_pt": 18,
-    "preferred_images_per_slide": 1
+    "minimum_title_font_pt": 28,
+    "minimum_table_font_pt": 15,
+    "minimum_auxiliary_font_pt": 14,
+    "minimum_source_font_pt": 12,
+    "minimum_page_font_pt": 12
   },
   "validation": {
     "geometry_tolerance_emu": 10000,
     "allowed_explicit_fonts": [
+      "Calibri",
+      "Arial",
+      "Aptos",
+      "Aptos Display",
+      "Source Sans 3",
       "Times New Roman",
+      "Cambria Math",
+      "Symbol",
+      "Segoe UI Symbol",
       "Wingdings 2",
       "Microsoft YaHei",
       "微软雅黑",

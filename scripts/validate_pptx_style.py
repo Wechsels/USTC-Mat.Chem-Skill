@@ -61,7 +61,8 @@ def part_rels_name(part_name: str) -> str:
 
 def resolve_target(source_part: str, target: str) -> str:
     source_dir = posixpath.dirname(source_part)
-    return posixpath.normpath(posixpath.join(source_dir, target))
+    # OPC relationships can be package-absolute or relative to the owning part.
+    return posixpath.normpath(posixpath.join(source_dir, target)).lstrip("/")
 
 
 def check_canvas(
@@ -127,7 +128,6 @@ def theme_parts(archive: zipfile.ZipFile) -> set[str]:
 def used_layouts(
     archive: zipfile.ZipFile, slides: list[str], issues: list[Issue]
 ) -> tuple[dict[str, str], set[str], set[str]]:
-    approved = set()
     layout_names: dict[str, str] = {}
     used_layout_parts: set[str] = set()
     used_master_parts: set[str] = set()
@@ -161,7 +161,6 @@ def used_layouts(
             common_slide_data.get("name", "") if common_slide_data is not None else ""
         )
         layout_names[slide_part] = layout_name
-        approved.add(layout_name)
 
         layout_rels_name = part_rels_name(layout_part)
         if layout_rels_name in archive.namelist():
@@ -221,14 +220,15 @@ def check_parts_for_colors_and_fonts(
                     )
                 )
 
-        for node in root.findall(".//*[@typeface]"):
-            typeface = node.get("typeface", "")
+        typefaces = {n.get("typeface", "") for n in root.findall(".//*[@typeface]")}
+        for typeface in sorted(typefaces):
             if typeface and typeface.casefold() not in allowed_fonts:
                 issues.append(
                     Issue(
-                        "error",
+                        "warning" if part.startswith("ppt/slides/") else "error",
                         "font",
-                        f"{part} uses unapproved explicit typeface '{typeface}'",
+                        f"{part} uses '{typeface}' outside the configured fonts. "
+                        "Check availability, glyphs and consistency.",
                     )
                 )
 
@@ -310,13 +310,17 @@ def check_theme(
                 )
 
 
-def check_no_date_placeholders(
+def check_automatic_fields(
     archive: zipfile.ZipFile, parts: set[str], issues: list[Issue]
 ) -> None:
     for part in sorted(parts):
         if part not in archive.namelist():
             continue
         root = xml_from_zip(archive, part)
+        if root.find(".//p:ph[@type='sldNum']", NS) is not None or any(
+            node.get("type", "").lower() == "slidenum" for node in root.findall(".//a:fld", NS)
+        ):
+            issues.append(Issue("error", "numbering", f"{part} contains automatic slide numbering"))
         for placeholder in root.findall(".//p:ph", NS):
             if placeholder.get("type") in {"dt", "dateTime"}:
                 issues.append(
@@ -367,7 +371,7 @@ def check_off_canvas_geometry(
         if part not in archive.namelist():
             continue
         root = xml_from_zip(archive, part)
-        for transform in root.findall(".//a:xfrm", NS):
+        for transform in root.findall(".//a:xfrm", NS) + root.findall(".//p:xfrm", NS):
             offset = transform.find("a:off", NS)
             extent = transform.find("a:ext", NS)
             if offset is None or extent is None:
@@ -415,20 +419,45 @@ def check_static_dates(
                 )
 
 
-def check_classroom(root, part, rules, issues):
-    if len(root.findall(".//p:pic", NS)) > rules["preferred_images_per_slide"]:
-        issues.append(Issue("warning", "pictures", f"{part}: verify direct comparison or split figures"))
+def text_role(shape: ET.Element, placeholder: str, label: str) -> str:
+    name = label.strip().casefold()
+    if placeholder in ("title", "ctrTitle") or name == "title" or name.startswith(("标题_", "title_")):
+        return "title"
+    if shape.find(".//a:tbl", NS) is not None:
+        return "table"
+    if name.startswith(("来源_", "source_", "reference_")):
+        return "source"
+    if name.startswith(("页码_", "page_")):
+        return "page"
+    if name.startswith(("图注_", "图例_", "坐标_", "caption_", "legend_", "axis_")):
+        return "auxiliary"
+    return "body"
+
+
+def check_classroom(root: ET.Element, part: str, rules: dict, issues: list[Issue]) -> None:
+    has_source = False
     for shape in root.findall(".//p:sp", NS) + root.findall(".//p:graphicFrame", NS):
         ph = shape.find(".//p:ph", NS)
-        role = ph.get("type") if ph is not None else None
-        if role in ("sldNum", "ftr", "hdr"):
+        role = ph.get("type", "") if ph is not None else ""
+        if role in ("sldNum", "hdr"):
             continue
         name = shape.find(".//p:cNvPr", NS)
         label = name.get("name", "") if name is not None else ""
-        kind = "title" if role in ("title", "ctrTitle") or label.startswith("标题_") else "body"
-        if kind == "body" and label.startswith(("图注_", "来源_", "图例_", "坐标_")):
-            kind = "auxiliary"
-        minimum = rules[f"minimum_{kind}_font_pt"]
+        kind = text_role(shape, role, label)
+        content = " ".join(t.text or "" for t in shape.findall(".//a:t", NS)).strip()
+        if not content:
+            continue
+        if kind == "source" or re.search(
+            r"\bet al\.|\bdoi\b|10\.\d{4,9}/|^source\b|来源|改绘|等[，,]", content, re.I
+        ):
+            has_source = True
+        if role == "ftr" and kind != "source":
+            continue
+        minimum = rules.get(f"minimum_{kind}_font_pt", rules["minimum_auxiliary_font_pt"])
+        for fit in shape.findall(".//a:bodyPr/a:normAutofit", NS):
+            if int(fit.get("fontScale", "100000")) < 100000:
+                issues.append(Issue("warning", "autofit", f"{part} {label}: text has been shrunk"))
+                break
         for paragraph in shape.findall(".//a:p", NS):
             default = paragraph.find("a:pPr/a:defRPr", NS)
             for run in paragraph.findall("a:r", NS):
@@ -439,8 +468,12 @@ def check_classroom(root, part, rules, issues):
                 if size is None and default is not None:
                     size = default.get("sz")
                 if size and int(size) < minimum * 100:
-                    issues.append(Issue("error", "size", f"{part} {label}: {int(size)/100:g} pt < {minimum} pt"))
+                    issues.append(Issue("error", "size", f"{part} {label} ({kind}): {int(size)/100:g} pt < {minimum} pt"))
                     break
+    # Several panels can establish one claim. Their relationship is a visual check.
+    exhibits = root.find(".//p:pic", NS) is not None or root.find(".//p:graphicFrame", NS) is not None
+    if rules.get("require_visible_source_for_external_data") and exhibits and not has_source:
+        issues.append(Issue("warning", "source", f"{part}: check the source for external exhibits"))
 
 
 def validate_deck(
@@ -503,7 +536,10 @@ def validate_deck(
                 archive, used_parts, standard, issues
             )
             check_theme(archive, standard, issues)
-            check_no_date_placeholders(archive, used_parts, issues)
+            # An unused layout can reintroduce a second page number when inserting slides.
+            check_automatic_fields(
+                archive, set(slides) | all_master_parts(archive) | all_layout_parts(archive), issues
+            )
             check_brand_color(archive, layout_parts | master_parts, standard, issues)
             check_off_canvas_geometry(archive, set(slides), standard, issues)
             check_static_dates(archive, used_parts, issues)

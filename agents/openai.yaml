@@ -1,5 +1,5 @@
 interface:
   display_name: "USTC 材料合成化学演示规范"
-  short_description: "Generate and validate USTC materials chemistry decks"
+  short_description: "用科大母版制作图文紧凑、数据可追溯的英文材料化学课堂汇报"
   brand_color: "#004DAA"
-  default_prompt: "Use $ustc-matchem-style to build a USTC Materials Synthesis Chemistry presentation from the approved PPTX master."
+  default_prompt: "使用 $ustc-matchem-style 和随包母版，根据所给论文制作英文材料合成化学汇报，围绕每页的科学问题编排图、关键数据和解释，核对出处后逐页检查投影效果。"
